@@ -1,0 +1,46 @@
+# agentd-discord configuration
+#
+# Copy this file to config.toml and fill in your values.
+# Most settings can also be overridden via environment variables using the
+# AGENTD_DISCORD__ prefix and __ as separator, e.g.:
+#   AGENTD_DISCORD__DISCORD__TOKEN=Bot xxxxx
+
+[discord]
+# Your Discord bot token (from https://discord.com/developers/applications)
+token = "YOUR_BOT_TOKEN_HERE"
+# Your Discord application ID
+application_id = 0
+
+[agentd]
+# URLs for the agentd services (production defaults shown)
+orchestrator_url = "http://localhost:7006"
+notify_url = "http://localhost:7004"
+
+[poller]
+# How often to poll the notify service for new notifications (seconds)
+interval_secs = 30
+
+# Channel mapping: event type key -> Discord channel ID (integer)
+#
+# Notification priority keys:
+#   notification.urgent  - Critical, needs immediate action
+#   notification.high    - Important, needs prompt attention
+#   notification.normal  - Standard notifications
+#   notification.low     - Informational only
+#
+# Orchestrator stream event keys:
+#   event.agent_busy     - Agent started processing a prompt
+#   event.agent_idle     - Agent finished processing (returned to idle)
+#
+# Special key:
+#   default              - Catch-all for any unmapped event type
+#
+# Set a channel ID to 0 to disable posting for that event type.
+[channels]
+"notification.urgent" = 0
+"notification.high" = 0
+"notification.normal" = 0
+"notification.low" = 0
+"event.agent_busy" = 0
+"event.agent_idle" = 0
+default = 0
